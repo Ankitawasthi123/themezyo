@@ -1,29 +1,32 @@
 import { templates } from '../data/templates'
+import { serviceDetails } from '../data/serviceDetails'
+import { blogPosts } from '../data/blogPosts'
+import { blogUrl, getPostImage } from '../lib/blog'
+import { getCatalogGuides } from '../lib/catalogGuides'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://themezyo.com'
-const staticLastModified = new Date(process.env.SITE_LAST_MODIFIED || '2026-11-05T00:00:00.000Z')
-
-function parseTemplateUpdatedDate(updated) {
-  const parsedDate = new Date(`1 ${updated || ''} UTC`)
-
-  return Number.isNaN(parsedDate.getTime()) ? staticLastModified : parsedDate
-}
+import { siteOrigin as siteUrl } from '../lib/siteIdentity'
 
 export default function sitemap() {
-  const staticRoutes = ['', '/services', '/templates', '/categories', '/about', '/contact', '/help', '/privacy', '/terms', '/refund', '/cookies', '/disclaimer', '/llms.txt']
+  const staticRoutes = ['', '/services', blogUrl, '/templates', '/categories', '/about', '/contact', '/assessment', '/help', '/privacy', '/terms', '/refund', '/cookies', '/disclaimer']
 
   return [
+    ...getCatalogGuides().map(({ path, templates: ideas }) => ({
+      url: new URL(path, siteUrl).href,
+      images: ideas.filter(({ thumbnail }) => thumbnail).map(({ thumbnail }) => new URL(thumbnail, siteUrl).href),
+    })),
+    ...blogPosts.map((post) => ({
+      url: new URL(blogUrl + '/' + post.slug, siteUrl).href,
+      ...(post.authoredOn ? { lastModified: post.authoredOn } : {}),
+      images: [new URL(getPostImage(post).src, siteUrl).href],
+    })),
+    ...serviceDetails.map(({ slug }) => ({
+      url: new URL('/services/' + slug, siteUrl).href,
+    })),
     ...staticRoutes.map((route) => ({
       url: `${siteUrl}${route}`,
-      lastModified: staticLastModified,
-      changeFrequency: ['', '/services', '/templates'].includes(route) ? 'weekly' : 'monthly',
-      priority: route === '' ? 1 : route === '/services' ? 0.95 : route === '/templates' ? 0.9 : 0.7,
     })),
     ...templates.map((template) => ({
       url: `${siteUrl}/templates/${template.id}`,
-      lastModified: parseTemplateUpdatedDate(template.updated),
-      changeFrequency: 'weekly',
-      priority: 0.85,
       images: template.thumbnail ? [`${siteUrl}${template.thumbnail}`] : undefined,
     })),
   ]

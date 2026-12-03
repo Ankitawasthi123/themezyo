@@ -1,43 +1,21 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://themezyo.com'
+import { siteOrigin } from '../lib/siteIdentity'
 
 export default function robots() {
-  const publicContentRules = {
-    allow: '/',
-    disallow: ['/api/', '/downloads/'],
-  }
-
+  const publicContent = { allow: '/', disallow: ['/api/', '/downloads/'] }
   return {
     rules: [
       {
-        // Search, answer, and user-directed agents used by major AI products.
-        userAgent: [
-          'OAI-SearchBot',
-          'ChatGPT-User',
-          'GPTBot',
-          'ClaudeBot',
-          'Claude-SearchBot',
-          'Claude-User',
-          'PerplexityBot',
-          'Perplexity-User',
-          'Google-Extended',
-          'Googlebot',
-          'Bingbot',
-          'Applebot',
-          'Applebot-Extended',
-          'Amazonbot',
-          'Meta-ExternalAgent',
-          'Bytespider',
-          'cohere-ai',
-        ],
-        ...publicContentRules,
+        userAgent: ['Googlebot', 'bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'],
+        ...publicContent,
       },
       {
-        // Keep the site discoverable by new and unlisted crawlers as well.
-        userAgent: '*',
-        ...publicContentRules,
+        // Preserve the existing permissions for training and separately controlled uses.
+        userAgent: ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'Meta-ExternalAgent', 'Bytespider', 'cohere-ai'],
+        ...publicContent,
       },
+      { userAgent: ['Applebot'], ...publicContent },
+      { userAgent: '*', ...publicContent },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    sitemap: siteOrigin + '/sitemap.xml',
   }
 }

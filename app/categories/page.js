@@ -1,7 +1,9 @@
 'use client'
 
+import Link from 'next/link'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
+import { getCatalogGuidePath } from '../../lib/catalogGuides'
 import { getTemplateCategories } from '../../data/templates'
 import { useI18n } from '../../components/I18nProvider'
 import { localizeTemplateCategory } from '../../lib/templateLocalization'
@@ -68,6 +70,9 @@ export default function CategoriesPage(){
                   <h3 className="text-xl font-bold text-slate-800">{cat.localizedTitle}</h3>
                   <p className="mt-2 text-sm leading-6 text-gray-600">{cat.desc}</p>
                   <div className="mt-4 font-bold text-blue-600">{cat.count} {t('common.templates')}</div>
+                  <Link href={getCatalogGuidePath(cat.title)} className="mt-3 inline-flex rounded-md bg-blue-50 px-3 py-2 font-semibold text-blue-800 hover:bg-blue-100">
+                    {cat.localizedTitle} · {t('nav.journal', 'Blog')}
+                  </Link>
                   <div className="mt-4 space-y-2">
                     {cat.templates.map((template) => (
                       <a key={template.id} href={`/templates/${template.id}`} className="block rounded-lg bg-gray-50 px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-blue-50 hover:text-blue-700">

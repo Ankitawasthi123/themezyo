@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { Formik } from 'formik'
 import { useState } from 'react'
-import AiCanvasBackground from './AiCanvasBackground'
+import HeroWorkflow from './HeroWorkflow'
 import { useI18n } from './I18nProvider'
 import { readJsonResponse } from '../lib/readJsonResponse'
+import { trackSiteEvent } from '../lib/siteAnalytics'
 import { getTemplateCategories } from '../data/templates'
 import { localizeTemplateCategory } from '../lib/templateLocalization'
 
@@ -25,7 +26,6 @@ export default function Hero(){
   const popularCategories = getTemplateCategories().slice(0, 6)
   const translatedProofPoints = t('home.proofPoints')
   const proofPointLabels = Array.isArray(translatedProofPoints) ? translatedProofPoints : ['Product strategy', 'Full-stack build', 'AI integration', 'Launch & support']
-  const proofPoints = proofPointLabels.map((label, index) => ({ value: `0${index + 1}`, label }))
 
   function openIdeaModal() {
     setIsIdeaSubmitted(false)
@@ -79,6 +79,7 @@ export default function Hero(){
         throw new Error(result.message || t('ideaModal.submitError'))
       }
 
+      trackSiteEvent('project_enquiry_submitted', { enquiry_type: 'project_idea' })
       helpers.resetForm()
       setIsIdeaSubmitted(true)
     } catch (error) {
@@ -89,43 +90,43 @@ export default function Hero(){
   }
 
   return (
-    <section className="relative overflow-hidden bg-white">
-      <AiCanvasBackground intensity={1.14} />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="mx-auto max-w-4xl text-center">
-          <div>
-            <p className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-medium">{t('hero.eyebrow')}</p>
-            <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-800 leading-tight">
-              {t('hero.titlePrefix')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">{t('hero.titleHighlight')}</span>
+    <section className="studio-hero relative">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-cyan-200">{t('hero.eyebrow')}</p>
+            <h1 className="mt-5 max-w-3xl text-balance text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+              {t('hero.titlePrefix')} <span className="studio-hero-accent">{t('hero.titleHighlight')}</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-gray-600">{t('hero.description')}</p>
-            <p className="mx-auto mt-4 max-w-2xl text-base font-semibold text-gray-800">{t('hero.requirement')}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link className="inline-flex items-center rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3 text-white shadow-md transition hover:shadow-lg" href="/templates">{t('hero.download')}</Link>
-              <button type="button" onClick={openIdeaModal} className="inline-flex items-center px-6 py-3 border border-gray-200 rounded-lg text-gray-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">{t('hero.shareIdea')}</button>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-200">{t('hero.description')}</p>
+            <p className="mt-3 max-w-xl leading-7 text-slate-300">{t('hero.requirement')}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button type="button" onClick={openIdeaModal} className="rounded-lg bg-cyan-200 px-6 py-3 font-bold text-slate-950 transition-colors hover:bg-cyan-100">{t('hero.shareIdea')}</button>
+              <Link className="inline-flex items-center rounded-lg border border-white/30 px-6 py-3 font-bold text-white transition-colors hover:bg-white/10" href="/services">{t('nav.services')}</Link>
             </div>
-            <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
-              {proofPoints.map((point) => (
-                <div key={point.label} className="rounded-lg border border-blue-100 bg-white/85 px-4 py-3 shadow-sm backdrop-blur">
-                  <div className="text-xl font-extrabold text-slate-800">{point.value}</div>
-                  <div className="mt-1 text-xs font-semibold text-gray-600">{point.label}</div>
-                </div>
+            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-3">
+              {proofPointLabels.map((label) => (
+                <li key={label} className="flex items-center gap-2 text-sm font-semibold text-slate-200">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 shrink-0 text-cyan-200" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>
+                  {label}
+                </li>
               ))}
-            </div>
-            <div className="mx-auto mt-7 max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-gray-500">{t('home.industryExperience')}</p>
-              <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {popularCategories.map((category) => (
-                  <Link
-                    key={category.title}
-                    href={`/templates?category=${encodeURIComponent(category.title)}`}
-                    className="rounded-full border border-gray-200 bg-white/85 px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
-                  >
-                    {localizeTemplateCategory(category.title, language)}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            </ul>
+          </div>
+          <HeroWorkflow />
+        </div>
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/15 pt-6">
+          <p className="text-sm font-bold text-slate-200">{t('home.industryExperience')}</p>
+          <div className="flex flex-wrap gap-2">
+            {popularCategories.map((category) => (
+              <Link
+                key={category.title}
+                href={`/templates?category=${encodeURIComponent(category.title)}`}
+                className="rounded-full border border-white/20 px-3 py-1.5 text-sm text-slate-100 transition-colors hover:bg-white/10"
+              >
+                {localizeTemplateCategory(category.title, language)}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

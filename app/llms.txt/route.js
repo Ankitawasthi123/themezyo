@@ -1,6 +1,10 @@
 import { templates } from '../../data/templates'
+import { serviceDetails } from '../../data/serviceDetails'
+import { blogPosts } from '../../data/blogPosts'
+import { blogUrl } from '../../lib/blog'
+import { getCatalogGuides } from '../../lib/catalogGuides'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://themezyo.com'
+import { siteDescription, siteOrigin as siteUrl } from '../../lib/siteIdentity'
 
 export function GET() {
   const solutionLines = templates.map((template) => {
@@ -11,17 +15,31 @@ export function GET() {
   const content = [
     '# Themezyo',
     '',
-    'Themezyo provides end-to-end web, mobile, and AI application development alongside a catalog of industry-focused AI-based solutions and product concepts.',
+    siteDescription,
+    '',
+    'Themezyo supports AI-generated code repair, broken website recovery, React and Next.js development, backend and API integration, database connections, authentication and payments, deployment, AI platform migration, UI/UX modernization, performance, technical SEO, automation, and maintenance. Templates and demonstrations are implementation references, not independently verified client projects.',
     '',
     '## Primary pages',
     `- [Home](${siteUrl}/)`,
     `- [AI-based solutions](${siteUrl}/templates)`,
-    `- [End-to-end delivery services](${siteUrl}/services)`,
+    `- [Technology services](${siteUrl}/services): Development, integration, and ongoing support.`,
+    `- [Existing project support](${siteUrl}/services#project-support): AI website rescue, project completion, repairs, UI/UX, backend and authentication, ecommerce, hosting, migration, performance, technical SEO, GEO, and authorized security reviews.`,
     `- [Categories](${siteUrl}/categories)`,
+    `- [Blog](${siteUrl}${blogUrl}): Practical website, template, and AI implementation guides in English.`,
     `- [About](${siteUrl}/about)`,
     `- [Help](${siteUrl}/help)`,
     `- [Contact](${siteUrl}/contact)`,
+    `- [Launch readiness self-assessment](${siteUrl}/assessment): Identify unverified build, data, search, and deployment checks.`,
     `- [Sitemap](${siteUrl}/sitemap.xml)`,
+    '',
+    '## Service detail pages',
+    ...serviceDetails.map(({ slug, title, description }) => '- [' + title + '](' + new URL('/services/' + slug, siteUrl).href + '): ' + description),
+    '',
+    '## Blog guides',
+    ...blogPosts.map(({ slug, title, description }) => '- [' + title + '](' + new URL(blogUrl + '/' + slug, siteUrl).href + '): ' + description),
+    '',
+    '## Catalog ideas by industry',
+    ...getCatalogGuides().map(({ path, title, templates: ideas }) => '- [' + title + '](' + new URL(path, siteUrl).href + '): ' + ideas.map((idea) => idea.title).join(', ')),
     '',
     '## AI-based solutions',
     ...solutionLines,

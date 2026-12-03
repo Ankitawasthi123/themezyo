@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import { useI18n } from '../../components/I18nProvider'
 import { readJsonResponse } from '../../lib/readJsonResponse'
+import { trackSiteEvent } from '../../lib/siteAnalytics'
 
 const initialFormValues = {
   name: '',
@@ -21,6 +22,12 @@ export default function ContactPage(){
   const [formErrors, setFormErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('intent') === 'assessment') {
+      setFormValues((current) => ({ ...current, subject: current.subject || 'Website assessment request' }))
+    }
+  }, [])
 
   function handleChange(event) {
     setFormValues((currentValues) => ({
@@ -53,6 +60,9 @@ export default function ContactPage(){
         throw new Error(t('contact.sendError'))
       }
 
+      const assessment = new URLSearchParams(window.location.search).get('intent') === 'assessment'
+      trackSiteEvent('project_enquiry_submitted', { enquiry_type: assessment ? 'assessment' : 'contact' })
+      if (assessment) trackSiteEvent('assessment_requested')
       setFormValues(initialFormValues)
       setStatus('success')
       setMessage(t('contact.sendSuccess'))

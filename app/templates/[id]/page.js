@@ -114,9 +114,6 @@ export default async function TemplateDetailPage({ params }){
     educationalUse: 'Solution research, product planning, prototyping, and implementation reference',
     encodingFormat: template.format || 'text/html',
     isAccessibleForFree: template.price === 'Free',
-    dateModified: template.updated
-      ? new Date(`${template.updated} 1`).toISOString().slice(0, 10)
-      : undefined,
     inLanguage: 'en',
     creator: {
       '@type': 'Organization',

@@ -1,7 +1,18 @@
+const title = 'Website & App Development and Repair Services'
+const description = 'Themezyo rescues AI-built websites, completes unfinished apps, and improves design, security, hosting, and visibility in search engines and AI answers.'
+
 export const metadata = {
-  title: 'Application Development Services',
-  description: 'Explore Themezyo services for websites, AI-enabled applications, mobile apps, full-stack platforms, automation, integrations, e-commerce, and ongoing product support.',
+  title,
+  description,
   alternates: { canonical: '/services' },
+  openGraph: {
+    title,
+    description,
+    url: '/services',
+    siteName: 'Themezyo',
+    type: 'website',
+  },
+  twitter: { card: 'summary', title, description },
 }
 
 export default function ServicesLayout({ children }) {

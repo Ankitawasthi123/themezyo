@@ -3,8 +3,16 @@
 import Link from 'next/link'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
+import ProjectSupport from '../../components/ProjectSupport'
+import HeroWorkflow from '../../components/HeroWorkflow'
+import { customerProblemServices } from '../../data/customerProblemServices'
 import { useI18n } from '../../components/I18nProvider'
 import { getServicesLocalization } from '../../lib/servicesLocalization'
+
+const developmentServiceSlugs = [
+  'business-websites', 'ai-applications', 'mobile-apps', 'full-stack',
+  'ai-automation', 'integrations', 'ecommerce-development', 'modernization',
+]
 
 const services = [
   {
@@ -226,23 +234,44 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-gray-50">
       <Header />
       <main>
-        <section className="border-b border-gray-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">{copy.eyebrow}</p>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-800 sm:text-5xl">
-              {copy.title}
-            </h1>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-gray-600">
-              {copy.intro}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3 font-bold text-white shadow-sm transition hover:shadow-md">
-                {copy.discuss}
-              </Link>
-              <Link href="/templates" className="rounded-lg border border-blue-200 bg-white px-6 py-3 font-bold text-blue-700 transition hover:bg-blue-50">
-                {copy.explore}
-              </Link>
+        <section className="studio-hero py-14 sm:py-16">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:px-8">
+            <div>
+              <p className="text-sm font-bold text-cyan-200">{copy.eyebrow}</p>
+              <h1 className="mt-4 text-balance text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                {copy.title}
+              </h1>
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200">
+                {copy.intro}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/contact" className="rounded-lg bg-cyan-200 px-6 py-3 font-bold text-slate-950 transition-colors hover:bg-cyan-100">
+                  {copy.discuss}
+                </Link>
+                <Link href="/templates" className="rounded-lg border border-white/30 px-6 py-3 font-bold text-white transition-colors hover:bg-white/10">
+                  {copy.explore}
+                </Link>
+              </div>
             </div>
+            <HeroWorkflow />
+          </div>
+        </section>
+
+        <ProjectSupport />
+
+        <section lang="en" dir="ltr" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="repair-guides-title">
+          <h2 id="repair-guides-title" className="text-3xl font-extrabold text-slate-900">Find help for a specific project problem</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {customerProblemServices.map((service) => (
+              <Link key={service.slug} href={'/services/' + service.slug} className="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
+                <h3 className="text-lg font-bold text-slate-900">{service.title}</h3>
+                <p className="mt-2 leading-7 text-slate-600">{service.description}</p>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link href="/assessment" className="font-semibold text-blue-800 underline">Check launch readiness</Link>
+            <Link href="/blog" className="font-semibold text-blue-800 underline">Browse the Knowledge Hub</Link>
           </div>
         </section>
 
@@ -273,6 +302,13 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={'/services/' + developmentServiceSlugs[Number(service.number) - 1]}
+                    hrefLang="en"
+                    className="mt-5 inline-block font-semibold text-blue-700 underline"
+                  >
+                    {service.title}
+                  </Link>
                 </article>
               ))}
             </div>

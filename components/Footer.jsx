@@ -49,7 +49,7 @@ export default function Footer(){
   const categoryLinks = ['SaaS', 'E-commerce', 'Healthcare', 'Education', 'Real Estate']
 
   return (
-    <footer className="mt-12 border-t border-gray-200 bg-white">
+    <footer className="studio-footer mt-12 border-t">
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_2fr]">
           <div>
@@ -107,6 +107,7 @@ export default function Footer(){
             <div>
               <h5 className="text-sm font-extrabold uppercase tracking-[0.14em] text-slate-800">{t('footer.resources')}</h5>
               <ul className="mt-4 space-y-3 text-sm text-gray-600">
+                <li><Link href="/blog" className="transition hover:text-blue-600">{t('nav.journal', 'Blog')}</Link></li>
                 <li><Link href="/help" className="transition hover:text-blue-600">{t('footer.documentation')}</Link></li>
                 <li><Link href="/help" className="transition hover:text-blue-600">{t('footer.help')}</Link></li>
                 <li><Link href="/templates" className="transition hover:text-blue-600">{t('footer.releases')}</Link></li>

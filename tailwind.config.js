@@ -1,3 +1,5 @@
+const colors = require('tailwindcss/colors')
+
 module.exports = {
   content: [
     './app/**/*.{js,jsx,ts,tsx}',
@@ -5,7 +7,12 @@ module.exports = {
     './pages/**/*.{js,jsx,ts,tsx}'
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        blue: colors.indigo,
+        sky: colors.cyan,
+      },
+    },
   },
   plugins: [],
 }

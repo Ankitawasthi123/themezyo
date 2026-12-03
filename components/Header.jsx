@@ -12,12 +12,13 @@ export default function Header() {
     { href: '/services', label: t('nav.services') },
     { href: '/templates', label: t('nav.templates') },
     { href: '/categories', label: t('nav.categories') },
+    { href: '/blog', label: t('nav.journal', 'Blog') },
     { href: '/about', label: t('nav.about') },
     { href: '/contact', label: t('nav.contact') },
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
+    <header className="studio-header sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center gap-4">
@@ -27,9 +28,10 @@ export default function Header() {
                 alt="Themezyo"
                 className="h-11 w-11 object-contain"
               />
+              <span aria-hidden="true" className="hidden text-lg font-extrabold tracking-tight text-slate-900 sm:inline">Themezyo</span>
             </Link>
 
-            <nav className="hidden lg:flex gap-6 text-sm font-medium text-gray-600">
+            <nav className="hidden gap-4 text-sm font-medium text-gray-600 xl:flex 2xl:gap-6">
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href} className="transition hover:text-blue-600">
                   {item.label}
@@ -62,7 +64,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsMenuOpen((current) => !current)}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-gray-200 text-xl text-slate-700 lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-gray-200 text-xl text-slate-700 xl:hidden"
               aria-label={t('accessibility.toggleNavigation')}
               aria-expanded={isMenuOpen}
             >
@@ -79,7 +81,7 @@ export default function Header() {
           </div>
         </div>
         {isMenuOpen ? (
-          <nav className="grid gap-1 border-t border-gray-100 py-3 lg:hidden">
+          <nav className="grid gap-1 border-t border-gray-100 py-3 xl:hidden">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href} onClick={() => setIsMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-blue-700">
                 {item.label}

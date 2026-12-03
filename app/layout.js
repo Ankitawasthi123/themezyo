@@ -2,16 +2,20 @@ import '../styles/globals.css'
 import { I18nProvider } from '../components/I18nProvider'
 import ScrollReveal from '../components/ScrollReveal'
 import Script from 'next/script'
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://themezyo.com'
+import SiteAnalytics from '../components/SiteAnalytics'
+import { organizationId, siteDescription, siteName, siteOrigin as siteUrl, siteTitle, supportEmail } from '../lib/siteIdentity'
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Themezyo - AI-Based Solutions and End-to-End Product Development',
+    default: siteTitle + ' | ' + siteName,
     template: '%s | Themezyo',
   },
-  description: 'Design, build, and launch end-to-end web and mobile applications with full-stack engineering, practical AI integration, deployment, and ongoing support.',
+  description: siteDescription,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   keywords: [
     'Themezyo',
     'Themezyo AI solutions',
@@ -51,15 +55,15 @@ export const metadata = {
     type: 'website',
     siteName: 'Themezyo',
     locale: 'en_US',
-    alternateLocale: ['en_CA', 'en_GB', 'en_AE'],
-    title: 'Themezyo - AI-Based Solutions and End-to-End Product Development',
-    description: 'Build complete web and mobile products with full-stack engineering, useful AI capabilities, integrations, deployment, and ongoing support.',
-    url: '/',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/brand/themezyo-icon.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Themezyo - AI-Based Solutions and End-to-End Product Development',
-    description: 'End-to-end application development for startups, businesses, creators, and product teams.',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/brand/themezyo-icon.png'],
   },
 }
 
@@ -69,10 +73,13 @@ export default function RootLayout({ children }) {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-        name: 'Themezyo',
+        '@id': organizationId,
+        name: siteName,
         url: siteUrl,
-        description: 'End-to-end web, mobile, and AI application development for startups, teams, and businesses.',
+        description: siteDescription,
+        logo: siteUrl + '/brand/themezyo-icon.png',
+        email: supportEmail,
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail, url: siteUrl + '/contact' },
         areaServed: 'Worldwide',
       },
       {
@@ -80,7 +87,7 @@ export default function RootLayout({ children }) {
         '@id': `${siteUrl}/#website`,
         url: siteUrl,
         name: 'Themezyo',
-        description: 'Full-stack application development with practical AI integration, deployment, and ongoing support.',
+        description: siteDescription,
         inLanguage: ['en', 'fr', 'ar', 'de', 'es', 'pt', 'hi', 'ja'],
         publisher: {
           '@id': `${siteUrl}/#organization`,
@@ -135,6 +142,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <SiteAnalytics />
         <ScrollReveal />
         <I18nProvider>{children}</I18nProvider>
       </body>
