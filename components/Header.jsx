@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { useI18n } from './I18nProvider'
+import { EditorialText } from './EditorialLanguage'
 
 export default function Header() {
   const { language, languages, setLanguage, t } = useI18n()
@@ -12,7 +13,7 @@ export default function Header() {
     { href: '/services', label: t('nav.services') },
     { href: '/templates', label: t('nav.templates') },
     { href: '/categories', label: t('nav.categories') },
-    { href: '/blog', label: t('nav.journal', 'Blog') },
+    { href: '/blog', label: <EditorialText label="blog" /> },
     { href: '/about', label: t('nav.about') },
     { href: '/contact', label: t('nav.contact') },
   ]

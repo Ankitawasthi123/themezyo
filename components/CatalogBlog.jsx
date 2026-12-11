@@ -6,6 +6,7 @@ import { useI18n } from './I18nProvider'
 import { describeCatalogIdea } from '../data/catalogIdeaDescriptions'
 import { getCatalogIcon } from '../lib/catalogGuides'
 import { localizeTemplateCategory } from '../lib/templateLocalization'
+import { BlogText } from './BlogLanguage'
 
 const labels = {
   en: {
@@ -158,26 +159,26 @@ export function CatalogCategoryGuide({ category, ideas, title }) {
                 <Screenshot src={idea.thumbnail} title={idea.title} label={editorial.preview} />
               )}
               {!single && <p className="mt-3 text-lg leading-8 text-slate-700">{describeCatalogIdea(idea, language)}</p>}
-              {idea.guidance && <p lang="en" dir="ltr" className="mt-3 leading-8 text-slate-700">{idea.guidance.use}</p>}
+              {idea.guidance && <p className="mt-3 leading-8 text-slate-700"><BlogText>{idea.guidance.use}</BlogText></p>}
               {idea.features.length > 0 && (
                 <>
                   <h3 className="mt-5 text-lg font-bold text-slate-900">{editorial.scope}</h3>
-                  <ul lang="en" dir="ltr" className="mt-2 list-disc space-y-2 ps-5 leading-7 text-slate-700">
-                    {idea.features.map((feature) => <li key={feature}>{feature}</li>)}
+                  <ul className="mt-2 list-disc space-y-2 ps-5 leading-7 text-slate-700">
+                    {idea.features.map((feature) => <li key={feature}><BlogText>{feature}</BlogText></li>)}
                   </ul>
                 </>
               )}
               {idea.launchNote && (
                 <>
                   <h3 className="mt-6 text-xl font-bold text-slate-900">{editorial.launch}</h3>
-                  <p lang="en" dir="ltr" className="mt-3 text-lg leading-8 text-slate-700">{idea.launchNote}</p>
-                  {idea.guidance && <p lang="en" dir="ltr" className="mt-3 leading-8 text-slate-700">{idea.guidance.build}</p>}
+                  <p className="mt-3 text-lg leading-8 text-slate-700"><BlogText>{idea.launchNote}</BlogText></p>
+                  {idea.guidance && <p className="mt-3 leading-8 text-slate-700"><BlogText>{idea.guidance.build}</BlogText></p>}
                 </>
               )}
               {idea.guidance && (
-                <section lang="en" dir="ltr" className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-5">
-                  <h3 className="text-lg font-bold text-slate-900">What to verify before launch</h3>
-                  <p className="mt-2 leading-8 text-slate-700">{idea.guidance.verify}</p>
+                <section className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-5">
+                  <h3 className="text-lg font-bold text-slate-900"><BlogText>What to verify before launch</BlogText></h3>
+                  <p className="mt-2 leading-8 text-slate-700"><BlogText>{idea.guidance.verify}</BlogText></p>
                 </section>
               )}
               {single && idea.secondaryImage && <Screenshot src={idea.secondaryImage} title={idea.title} label={editorial.preview} />}

@@ -6,6 +6,7 @@ import Footer from '../../components/Footer'
 import { useI18n } from '../../components/I18nProvider'
 import { readJsonResponse } from '../../lib/readJsonResponse'
 import { trackSiteEvent } from '../../lib/siteAnalytics'
+import { trustCopy } from '../../lib/trustCopy'
 
 const initialFormValues = {
   name: '',
@@ -17,7 +18,8 @@ const initialFormValues = {
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@themezyo.com'
 
 export default function ContactPage(){
-  const { t } = useI18n()
+  const { t, language } = useI18n()
+  const trust = trustCopy[language] || trustCopy.en
   const [formValues, setFormValues] = useState(initialFormValues)
   const [formErrors, setFormErrors] = useState({})
   const [status, setStatus] = useState('idle')
@@ -126,29 +128,30 @@ export default function ContactPage(){
             </aside>
 
             <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+                <p className="mb-5 rounded-lg bg-blue-50 px-4 py-3 text-sm leading-6 text-slate-700">{trust[3]}</p>
                 <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                   <div>
-                    <label className="block text-sm font-semibold text-slate-800">{t('contact.name')}</label>
-                    <input type="text" name="name" value={formValues.name} onChange={handleChange} className={fieldClass('name')} placeholder={t('contact.namePlaceholder')} />
+                    <label htmlFor="contact-name" className="block text-sm font-semibold text-slate-800">{t('contact.name')}</label>
+                    <input type="text" id="contact-name" name="name" maxLength={120} value={formValues.name} onChange={handleChange} className={fieldClass('name')} placeholder={t('contact.namePlaceholder')} />
                     {renderError('name')}
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-slate-800">{t('contact.email')}</label>
-                    <input type="email" name="email" value={formValues.email} onChange={handleChange} className={fieldClass('email')} placeholder={t('contact.emailPlaceholder')} />
+                    <label htmlFor="contact-email" className="block text-sm font-semibold text-slate-800">{t('contact.email')}</label>
+                    <input type="email" id="contact-email" name="email" maxLength={254} value={formValues.email} onChange={handleChange} className={fieldClass('email')} placeholder={t('contact.emailPlaceholder')} />
                     {renderError('email')}
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-slate-800">{t('contact.subject')}</label>
-                    <input type="text" name="subject" value={formValues.subject} onChange={handleChange} className={fieldClass('subject')} placeholder={t('contact.subjectPlaceholder')} />
+                    <label htmlFor="contact-subject" className="block text-sm font-semibold text-slate-800">{t('contact.subject')}</label>
+                    <input type="text" id="contact-subject" name="subject" maxLength={160} value={formValues.subject} onChange={handleChange} className={fieldClass('subject')} placeholder={t('contact.subjectPlaceholder')} />
                     {renderError('subject')}
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-slate-800">{t('contact.message')}</label>
-                    <textarea name="message" value={formValues.message} onChange={handleChange} className={`${fieldClass('message')} h-32 py-3`} placeholder={t('contact.messagePlaceholder')}></textarea>
+                    <label htmlFor="contact-message" className="block text-sm font-semibold text-slate-800">{t('contact.message')}</label>
+                    <textarea id="contact-message" name="message" maxLength={5000} value={formValues.message} onChange={handleChange} className={`${fieldClass('message')} h-32 py-3`} placeholder={t('contact.messagePlaceholder')}></textarea>
                     {renderError('message')}
                   </div>
                   {message ? (
-                    <p className={`rounded-lg px-4 py-3 text-sm font-semibold ${status === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>{message}</p>
+                    <p role={status === 'success' ? 'status' : 'alert'} className={`rounded-lg px-4 py-3 text-sm font-semibold ${status === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>{message}</p>
                   ) : null}
                   <button disabled={status === 'loading'} className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3 font-bold text-white shadow-sm transition hover:shadow-md disabled:cursor-not-allowed disabled:opacity-70">
                     {status === 'loading' ? t('contact.sending') : t('common.sendMessage')}

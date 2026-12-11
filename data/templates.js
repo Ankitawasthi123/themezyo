@@ -5,8 +5,6 @@ const rawTemplates = [
     title: 'CloudCrave',
     category: 'Restaurant',
     price: 'Free',
-    rating: 4.9,
-    reviews: 132,
     color: '#b60000',
     layoutType: 'Cloud kitchen HTML template',
     hero: {
@@ -62,8 +60,6 @@ const rawTemplates = [
     title: 'Bug Busters',
     category: 'Home Services',
     price: 'Free',
-    rating: 4.8,
-    reviews: 119,
     color: '#d40000',
     layoutType: 'Pest control HTML template',
     hero: {
@@ -119,8 +115,6 @@ const rawTemplates = [
     title: 'WorkWell',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 126,
     color: '#f26a16',
     layoutType: 'Occupational health HTML template',
     hero: {
@@ -176,8 +170,6 @@ const rawTemplates = [
     title: 'Revive IV',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 132,
     color: '#00796f',
     layoutType: 'Mobile IV therapy HTML template',
     hero: {
@@ -233,8 +225,6 @@ const rawTemplates = [
     title: 'RecoveryPath',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 148,
     color: '#075f47',
     layoutType: 'Addiction recovery center HTML template',
     hero: {
@@ -289,8 +279,6 @@ const rawTemplates = [
     title: 'Nexora',
     category: 'Social Media',
     price: 'Free',
-    rating: 4.8,
-    reviews: 205,
     color: '#0067b8',
     layoutType: 'Social AI network HTML template',
     hero: {
@@ -345,8 +333,6 @@ const rawTemplates = [
     title: 'AIFlow',
     category: 'SaaS',
     price: 'Free',
-    rating: 4.9,
-    reviews: 318,
     color: '#6338f4',
     layoutType: 'AI SaaS product HTML template',
     hero: {
@@ -400,8 +386,6 @@ const rawTemplates = [
     title: 'Pixelnovate',
     category: 'Digital Agency',
     price: 'Free',
-    rating: 4.9,
-    reviews: 412,
     color: '#5b35f5',
     layoutType: 'Responsive digital agency HTML template',
     hero: {
@@ -455,8 +439,6 @@ const rawTemplates = [
     title: 'DressFit AI',
     category: 'E-commerce',
     price: 'Free',
-    rating: 4.8,
-    reviews: 236,
     color: '#ffc400',
     layoutType: 'AI fashion e-commerce HTML template',
     hero: {
@@ -510,8 +492,6 @@ const rawTemplates = [
     title: 'HomeMatch AI',
     category: 'Real Estate',
     price: 'Free',
-    rating: 4.8,
-    reviews: 189,
     color: '#059447',
     layoutType: 'AI real estate and home planning HTML template',
     hero: {
@@ -565,8 +545,6 @@ const rawTemplates = [
     title: 'ResumeAI',
     category: 'Career',
     price: 'Free',
-    rating: 4.9,
-    reviews: 274,
     color: '#6547ff',
     layoutType: 'AI resume builder website template',
     hero: {
@@ -620,8 +598,6 @@ const rawTemplates = [
     title: 'Resume Builder AI',
     category: 'Career',
     price: 'Free',
-    rating: 4.8,
-    reviews: 168,
     color: '#0f766e',
     layoutType: 'Interactive AI resume workspace HTML template',
     hero: {
@@ -676,8 +652,6 @@ const rawTemplates = [
     title: 'Glow Med Spa',
     category: 'Health & Beauty',
     price: 'Free',
-    rating: 4.9,
-    reviews: 184,
     color: '#e62f63',
     layoutType: 'Med spa and aesthetics HTML template',
     hero: {
@@ -724,8 +698,6 @@ const rawTemplates = [
     title: 'Fixit Pro',
     category: 'Home Services',
     price: 'Free',
-    rating: 4.8,
-    reviews: 163,
     color: '#ff7100',
     layoutType: 'Home repair services HTML template',
     hero: {
@@ -772,8 +744,6 @@ const rawTemplates = [
     title: 'Lexora Law',
     category: 'Legal',
     price: 'Free',
-    rating: 4.9,
-    reviews: 151,
     color: '#f0b83f',
     layoutType: 'Immigration and business law HTML template',
     hero: {
@@ -820,8 +790,6 @@ const rawTemplates = [
     title: 'LedgerPro',
     category: 'Finance',
     price: 'Free',
-    rating: 4.8,
-    reviews: 142,
     color: '#00563f',
     layoutType: 'Accounting firm HTML template',
     hero: {
@@ -868,8 +836,6 @@ const rawTemplates = [
     title: 'CleanAll',
     category: 'Cleaning Services',
     price: 'Free',
-    rating: 4.8,
-    reviews: 137,
     color: '#008b88',
     layoutType: 'Cleaning and facility services HTML template',
     hero: {
@@ -916,8 +882,6 @@ const rawTemplates = [
     title: 'Solaris Energy',
     category: 'Energy',
     price: 'Free',
-    rating: 4.9,
-    reviews: 159,
     color: '#248b18',
     layoutType: 'Solar energy company HTML template',
     hero: {
@@ -964,8 +928,6 @@ const rawTemplates = [
     title: 'SecureTech',
     category: 'Cybersecurity',
     price: 'Free',
-    rating: 4.9,
-    reviews: 176,
     color: '#32dbc9',
     layoutType: 'Cybersecurity services HTML template',
     hero: {
@@ -1012,8 +974,6 @@ const rawTemplates = [
     title: 'InduStrive',
     category: 'Industrial',
     price: 'Free',
-    rating: 4.9,
-    reviews: 32,
     color: '#0b67df',
     layoutType: 'Industrial supplier and manufacturer HTML template',
     hero: {
@@ -1060,8 +1020,6 @@ const rawTemplates = [
     title: 'AutoLux AI',
     category: 'Automotive',
     price: 'Free',
-    rating: 4.9,
-    reviews: 41,
     color: '#1d4ed8',
     layoutType: 'AI auto repair and detailing HTML template',
     hero: {
@@ -1094,8 +1052,6 @@ const rawTemplates = [
     title: 'PawBuddy',
     category: 'Nonprofit',
     price: 'Free',
-    rating: 4.8,
-    reviews: 29,
     color: '#f97316',
     layoutType: 'AI dog adoption and animal rescue HTML template',
     hero: {
@@ -1128,8 +1084,6 @@ const rawTemplates = [
     title: 'LittleBloom School',
     category: 'Education',
     price: 'Free',
-    rating: 4.9,
-    reviews: 38,
     color: '#14b8a6',
     layoutType: 'Daycare and early-learning school HTML template',
     hero: {
@@ -1162,8 +1116,6 @@ const rawTemplates = [
     title: 'StayLux',
     category: 'Travel',
     price: 'Free',
-    rating: 4.9,
-    reviews: 47,
     color: '#b78a46',
     layoutType: 'Luxury hotel and resort HTML template',
     hero: {
@@ -1196,8 +1148,6 @@ const rawTemplates = [
     title: 'Skillora',
     category: 'Education',
     price: 'Free',
-    rating: 4.9,
-    reviews: 52,
     color: '#7c3aed',
     layoutType: 'Online academy and learning platform HTML template',
     hero: {
@@ -1230,8 +1180,6 @@ const rawTemplates = [
     title: 'SchoolSolution',
     category: 'Education',
     price: 'Free',
-    rating: 4.8,
-    reviews: 34,
     color: '#2563eb',
     layoutType: 'School management dashboard HTML template',
     hero: {
@@ -1264,8 +1212,6 @@ const rawTemplates = [
     title: 'Eventique',
     category: 'Events',
     price: 'Free',
-    rating: 4.9,
-    reviews: 44,
     color: '#a16207',
     layoutType: 'Luxury wedding planner HTML template',
     hero: {
@@ -1298,8 +1244,6 @@ const rawTemplates = [
     title: 'SmileCare Dental',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 36,
     color: '#06b6d4',
     layoutType: 'Dental clinic and orthodontics HTML template',
     hero: {
@@ -1332,8 +1276,6 @@ const rawTemplates = [
     title: 'FlexoMove',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.8,
-    reviews: 31,
     color: '#fb7185',
     layoutType: 'Physiotherapy clinic HTML template',
     hero: {
@@ -1366,8 +1308,6 @@ const rawTemplates = [
     title: 'HopeBridge Foundation',
     category: 'Nonprofit',
     price: 'Free',
-    rating: 4.9,
-    reviews: 42,
     color: '#22c55e',
     layoutType: 'Nonprofit foundation HTML template',
     hero: {
@@ -1400,8 +1340,6 @@ const rawTemplates = [
     title: 'MindfulHaven',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.8,
-    reviews: 28,
     color: '#0f766e',
     layoutType: 'Mental health and therapy HTML template',
     hero: {
@@ -1434,8 +1372,6 @@ const rawTemplates = [
     title: 'PetVerse',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 39,
     color: '#22c55e',
     layoutType: 'Veterinary clinic HTML template',
     hero: {
@@ -1468,8 +1404,6 @@ const rawTemplates = [
     title: 'AlignCare',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 33,
     color: '#0f766e',
     layoutType: 'Chiropractic clinic HTML template',
     hero: {
@@ -1502,8 +1436,6 @@ const rawTemplates = [
     title: 'Bloom Fertility',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.9,
-    reviews: 37,
     color: '#d9467f',
     layoutType: 'Fertility clinic and women health HTML template',
     hero: {
@@ -1536,8 +1468,6 @@ const rawTemplates = [
     title: 'Talk&Thrive',
     category: 'Healthcare',
     price: 'Free',
-    rating: 4.8,
-    reviews: 26,
     color: '#14b8a6',
     layoutType: 'Speech therapy center HTML template',
     hero: {
@@ -1569,7 +1499,7 @@ const rawTemplates = [
     id: 'learn-for-all',
     title: 'LearnForAll',
     category: 'Nonprofit',
-    price: 'Free', rating: 4.9, reviews: 18, color: '#5b21b6',
+    price: 'Free', color: '#5b21b6',
     layoutType: 'Education nonprofit HTML template',
     hero: { tagline: 'Education nonprofit website', headline: 'Build brighter futures through education', subtext: 'A responsive education nonprofit website with scholarships, programs, impact, volunteering, donations, and contact flows.' },
     thumbnail: '/templates/learn-for-all/screenshots/real-1-home.png',
@@ -1593,7 +1523,7 @@ const rawTemplates = [
     id: 'health-reach',
     title: 'HealthReach',
     category: 'Nonprofit',
-    price: 'Free', rating: 4.9, reviews: 21, color: '#e11d48',
+    price: 'Free', color: '#e11d48',
     layoutType: 'Community healthcare nonprofit HTML template',
     hero: { tagline: 'Healthcare access nonprofit', headline: 'Make healthcare accessible to every community', subtext: 'A responsive healthcare charity website with mobile clinics, maternal care, impact, volunteer, donation, and contact pages.' },
     thumbnail: '/templates/health-reach/screenshots/real-1-home.png',
@@ -1617,7 +1547,7 @@ const rawTemplates = [
     id: 'green-earth',
     title: 'GreenEarth',
     category: 'Nonprofit',
-    price: 'Free', rating: 4.8, reviews: 16, color: '#15803d',
+    price: 'Free', color: '#15803d',
     layoutType: 'Environmental nonprofit HTML template',
     hero: { tagline: 'Environmental nonprofit website', headline: 'Protect the planet through practical local action', subtext: 'A responsive environmental charity website with conservation initiatives, impact, volunteering, donations, and contact flows.' },
     thumbnail: '/templates/green-earth/screenshots/real-1-home.png',
@@ -1641,7 +1571,7 @@ const rawTemplates = [
     id: 'paws-for-life',
     title: 'PawsForLife',
     category: 'Nonprofit',
-    price: 'Free', rating: 4.9, reviews: 25, color: '#f97316',
+    price: 'Free', color: '#f97316',
     layoutType: 'Animal welfare nonprofit HTML template',
     hero: { tagline: 'Animal rescue nonprofit website', headline: 'Give every animal a safe and loving future', subtext: 'A responsive animal welfare website with rescue programs, adoption, fostering, volunteering, donations, and contact pages.' },
     thumbnail: '/templates/paws-for-life/screenshots/real-1-home.png',
@@ -1665,7 +1595,7 @@ const rawTemplates = [
     id: 'community-hope',
     title: 'CommunityHope',
     category: 'Nonprofit',
-    price: 'Free', rating: 4.9, reviews: 19, color: '#0369a1',
+    price: 'Free', color: '#0369a1',
     layoutType: 'Humanitarian nonprofit HTML template',
     hero: { tagline: 'Humanitarian nonprofit website', headline: 'Build stronger communities and happier lives', subtext: 'A responsive humanitarian charity website with food support, housing, emergency relief, skills programs, donations, and contact pages.' },
     thumbnail: '/templates/community-hope/screenshots/real-1-home.png',
@@ -1690,8 +1620,6 @@ const rawTemplates = [
     title: 'Kitchen Chat',
     category: 'AI Apps',
     price: 'Free',
-    rating: 4.9,
-    reviews: 18,
     color: '#246b4d',
     layoutType: 'Next.js kitchen RAG chatbot source template',
     hero: {

@@ -53,3 +53,17 @@ Run npm run notify:indexnow -- --dry-run /services/nextjs-application-repair /bl
 - A 390px headless mobile browser check covered the assessment, its contact handoff, a service detail, and a technical article. AI referral, assessment completion, CTA click, and subsequent service view were observed in the local analytics queue with external analytics blocked.
 - IndexNow dry-run verified URL deduplication. No IndexNow request, analytics event, or enquiry email was sent to external systems during verification.
 - Pending production checks: crawler access through the live CDN and firewall; Search Console and Bing ownership and sitemap status; GA4 DebugView and key-event configuration; staging or production mail delivery with approved test data; any third-party rich result validation. The contact endpoint's acceptance response does not independently confirm email delivery.
+
+## Multilingual discovery
+
+- Each public /discover/{language} URL has localized main content, a self-canonical URL, and reciprocal hreflang links for English, French, German, Arabic, Spanish, Portuguese, Hindi, and Japanese. The English discovery page is x-default. The directory appears in the sitemap and the generated AI guide.
+- The English full-text service and article URLs stay canonical. Do not add alternate detail URLs or hreflang for them until the main prose is translated and reviewed. The existing selector can show translated titles and summaries and marks English-only detailed passages.
+- Use the same published, crawlable content for visitors and search systems. Google Search and Bing provide the search foundations used by their respective AI experiences. The crawler rules preserve separate controls for providers that distinguish search, user-initiated fetches, and training. Add a crawler-specific directive only after its provider documents the token. No discovery configuration guarantees citation or indexing.
+
+
+## Discovery files
+
+- Keep /sitemap.xml as the full canonical page inventory. The English Knowledge Hub publishes /rss.xml and /feed.json from the same article data. /llms.txt links to the optional /llms-full.txt document.
+- Put the exact provider-issued Google HTML or Bing XML verification file in public/ only when file verification is selected. The existing verification meta-tag options remain supported.
+- The IndexNow integration explicitly declares /indexnow-key.txt as keyLocation. Keep the existing file and notifier consistent.
+- Review the support mailbox listed in public/.well-known/security.txt and renew its Expires date before 2027-11-01. Verify HTTPS access on the public domain after release.

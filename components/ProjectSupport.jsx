@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { EditorialText } from './EditorialLanguage'
 
 const services = [
   ["ai-rescue","AI website and application rescue","Recover projects built with Lovable, Bolt, Replit, Cursor, ChatGPT, Claude, or v0. We diagnose broken React and Next.js code, dependency conflicts, build failures, and features that work in preview but fail in production."],
@@ -62,24 +63,24 @@ export default function ProjectSupport() {
   }
 
   return (
-    <section id="project-support" lang="en" dir="ltr" className="scroll-mt-24 border-y border-blue-100 bg-gradient-to-b from-blue-50 to-slate-50 py-14 sm:py-20" aria-labelledby="project-support-title">
+    <section id="project-support" className="scroll-mt-24 border-y border-blue-100 bg-gradient-to-b from-blue-50 to-slate-50 py-14 sm:py-20" aria-labelledby="project-support-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 id="project-support-title" className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Fix, finish, and improve your website or app</h2>
-          <p className="mt-4 leading-7 text-slate-600">Bring us an existing codebase or a project that got stuck. We can diagnose the problem, finish the build, get it running in production, and support it after launch.</p>
+          <h2 id="project-support-title" className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"><EditorialText label="supportTitle" /></h2>
+          <p className="mt-4 leading-7 text-slate-600"><EditorialText label="supportIntro" /></p>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map(([id, name, description]) => (
             <article key={id} id={id} className="group flex scroll-mt-24 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-blue-300 focus-within:border-blue-300 sm:p-6">
               <div className="flex items-center gap-4">
                 <ServiceIcon id={id} />
-                <h3 className="text-lg font-bold leading-snug text-slate-900">{name}</h3>
+                <h3 className="text-lg font-bold leading-snug text-slate-900"><EditorialText service={id}>{name}</EditorialText></h3>
               </div>
-              <p className="mb-5 mt-4 leading-7 text-slate-600">{description}</p>
+              <p className="mb-5 mt-4 leading-7 text-slate-600"><EditorialText service={id} summary>{description}</EditorialText></p>
               <div className="mt-auto border-t border-slate-100 pt-4">
-                <Link href={'/services/' + id} aria-label={'View details about ' + name} className="inline-flex min-h-11 items-center rounded-md bg-blue-50 px-3 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                  View service details
+                <Link href={'/services/' + id} className="inline-flex min-h-11 items-center rounded-md bg-blue-50 px-3 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                  <EditorialText label="view" />
                 </Link>
               </div>
             </article>
@@ -88,10 +89,10 @@ export default function ProjectSupport() {
         <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-blue-100 bg-white p-6 sm:flex-row sm:gap-8">
           <ServiceIcon id="seo-geo" />
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-slate-900">What is GEO?</h3>
-            <p className="mt-2 max-w-3xl leading-7 text-slate-600">Generative engine optimization (GEO) helps AI search systems discover and interpret public content. Clear, factual answers and crawlable pages support discovery. Search platforms determine indexing, rankings, and citations.</p>
+            <h3 className="text-xl font-bold text-slate-900"><EditorialText label="geoQuestion" /></h3>
+            <p className="mt-2 max-w-3xl leading-7 text-slate-600"><EditorialText label="geoAnswer" /></p>
           </div>
-          <Link href="/contact" className="inline-flex shrink-0 self-start rounded-lg bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Discuss your project</Link>
+          <Link href="/contact" className="inline-flex shrink-0 self-start rounded-lg bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"><EditorialText label="discuss" /></Link>
         </div>
       </div>
     </section>

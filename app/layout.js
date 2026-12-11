@@ -57,13 +57,13 @@ export const metadata = {
     locale: 'en_US',
     title: siteTitle,
     description: siteDescription,
-    images: ['/brand/themezyo-icon.png'],
+    images: ['/opengraph-image.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/brand/themezyo-icon.png'],
+    images: ['/opengraph-image.png'],
   },
 }
 
@@ -100,6 +100,8 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="alternate" type="text/plain" href={`${siteUrl}/llms.txt`} title="Themezyo AI content guide" />
+        <link rel="alternate" type="application/feed+json" href={`${siteUrl}/feed.json`} title="Themezyo Knowledge Hub" />
+        <link rel="alternate" type="application/rss+xml" href={`${siteUrl}/rss.xml`} title="Themezyo Knowledge Hub" />
       </head>
       <body>
         <Script

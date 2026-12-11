@@ -3,6 +3,7 @@ import { serviceDetails } from '../../data/serviceDetails'
 import { blogPosts } from '../../data/blogPosts'
 import { blogUrl } from '../../lib/blog'
 import { getCatalogGuides } from '../../lib/catalogGuides'
+import { discoveryLocales, getDiscoveryCopy, getDiscoveryPath, nativeLanguageNames } from '../../lib/discoveryLocales'
 
 import { siteDescription, siteOrigin as siteUrl } from '../../lib/siteIdentity'
 
@@ -27,10 +28,18 @@ export function GET() {
     `- [Categories](${siteUrl}/categories)`,
     `- [Blog](${siteUrl}${blogUrl}): Practical website, template, and AI implementation guides in English.`,
     `- [About](${siteUrl}/about)`,
+    `- [How Themezyo works](${siteUrl}/trust): Template scope, custom project enquiries, and support.`,
     `- [Help](${siteUrl}/help)`,
     `- [Contact](${siteUrl}/contact)`,
     `- [Launch readiness self-assessment](${siteUrl}/assessment): Identify unverified build, data, search, and deployment checks.`,
     `- [Sitemap](${siteUrl}/sitemap.xml)`,
+    `- [Extended Themezyo documentation](${siteUrl}/llms-full.txt): Services, technical guides, and solution templates.`,
+    `- [Knowledge Hub JSON Feed](${siteUrl}/feed.json): English technical articles with canonical links.`,
+    `- [Knowledge Hub RSS feed](${siteUrl}/rss.xml): English article summaries with canonical links.`,
+    '',
+    '## Language directories',
+    'Each directory provides localized service, guide, and template summaries. Linked technical explanations may contain English text.',
+    ...discoveryLocales.map((locale) => '- [' + nativeLanguageNames[locale] + '](' + siteUrl + getDiscoveryPath(locale) + '): ' + getDiscoveryCopy(locale).description),
     '',
     '## Service detail pages',
     ...serviceDetails.map(({ slug, title, description }) => '- [' + title + '](' + new URL('/services/' + slug, siteUrl).href + '): ' + description),

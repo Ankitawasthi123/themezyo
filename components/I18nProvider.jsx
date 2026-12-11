@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { defaultLanguage, dictionaries, getNestedValue, languages } from '../lib/i18n'
+import { usePathname, useRouter } from 'next/navigation'
 
 const I18nContext = createContext(null)
 
@@ -21,17 +22,30 @@ function detectPreferredLanguage() {
 }
 
 export function I18nProvider({ children }) {
-  const [language, setLanguageState] = useState(defaultLanguage)
+  const pathname = usePathname()
+  const router = useRouter()
+  const [preferredLanguage, setPreferredLanguage] = useState(defaultLanguage)
+  const candidate = pathname?.match(/^\/discover\/(en|fr|de|ar|es|pt|hi|ja)\/?$/)?.[1]
+  const language = candidate || preferredLanguage
 
   useEffect(() => {
-    const storedLanguage = window.localStorage.getItem('themezyo-language')
-    if (storedLanguage && languages.some((item) => item.code === storedLanguage)) {
-      setLanguageState(storedLanguage)
-      return
+    try {
+      const stored = window.localStorage.getItem('themezyo-language')
+      if (languages.some((item) => item.code === stored)) {
+        setPreferredLanguage(stored)
+        return
+      }
+    } catch {
+      // Language selection remains usable if browser storage is disabled.
     }
-
-    setLanguageState(detectPreferredLanguage())
+    setPreferredLanguage(detectPreferredLanguage())
   }, [])
+
+  useEffect(() => {
+    if (!candidate) return
+    setPreferredLanguage(candidate)
+    try { window.localStorage.setItem('themezyo-language', candidate) } catch {}
+  }, [candidate])
 
   const languageMeta = languages.find((item) => item.code === language) || languages[0]
 
@@ -42,8 +56,9 @@ export function I18nProvider({ children }) {
 
   function setLanguage(nextLanguage) {
     if (!dictionaries[nextLanguage]) return
-    setLanguageState(nextLanguage)
-    window.localStorage.setItem('themezyo-language', nextLanguage)
+    setPreferredLanguage(nextLanguage)
+    try { window.localStorage.setItem('themezyo-language', nextLanguage) } catch {}
+    if (candidate && nextLanguage !== candidate) router.push('/discover/' + nextLanguage)
   }
 
   const value = useMemo(() => {
@@ -56,7 +71,7 @@ export function I18nProvider({ children }) {
     }
 
     return { language, languageMeta, languages, setLanguage, t }
-  }, [language, languageMeta])
+  }, [language, languageMeta, candidate, router])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

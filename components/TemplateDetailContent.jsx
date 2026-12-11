@@ -6,6 +6,7 @@ import Header from './Header'
 import Footer from './Footer'
 import TemplateImageSlider from './TemplateImageSlider'
 import { useI18n } from './I18nProvider'
+import { trustCopy } from '../lib/trustCopy'
 import { localizeTemplateCategory, localizeTemplateDescription } from '../lib/templateLocalization'
 import { templates } from '../data/templates'
 
@@ -599,17 +600,14 @@ function createDetailSections(template, options) {
 
 export default function TemplateDetailContent({ template }) {
   const { language, languages, setLanguage, t } = useI18n()
+  const trust = trustCopy[language] || trustCopy.en
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false)
   const [city, setCity] = useState('')
   const localizedSolutionCopy = getLocalizedSolutionCopy(template, language)
   const summary = localizedSolutionCopy.description
   const layoutType = localizedSolutionCopy.layoutType
   const sections = template.sections || template.features?.slice(0, 4) || []
-  const stats = template.stats || [
-    { label: 'Rating', value: `${template.rating}` },
-    { label: 'Reviews', value: `${template.reviews}` },
-    { label: 'Price', value: template.price },
-  ]
+  const stats = template.stats || [{ label: 'Format', value: template.format || 'Source files' }]
   const format = template.format || 'HTML, Tailwind CSS'
   const detailUi = getLocalizedDetailUi(language, template, format)
   const sourceText = (language === 'en' ? template.sourceText : detailUi.source) || t('detail.defaultSource')
@@ -697,7 +695,7 @@ export default function TemplateDetailContent({ template }) {
     closeDownloadModal()
 
     sendAnalyticsEvent(
-      'template_download',
+      'template_download_requested',
       {
         template_id: template.id,
         template_name: template.title,
@@ -885,6 +883,7 @@ export default function TemplateDetailContent({ template }) {
                 <div className="sticky top-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
                   <div className="text-4xl font-extrabold text-emerald-600">{template.price === 'Free' ? t('common.free') : template.price}</div>
                   <p className="mt-2 text-gray-600">{ctaDescription}</p>
+                  <p className="mt-4 rounded-lg bg-blue-50 p-3 text-sm leading-6 text-slate-700">{trust[1]}</p>
 
                   <a href={downloadHref} download onClick={handleDownloadClick} className="mt-6 block w-full rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3 text-center font-bold text-white shadow-sm transition hover:shadow-md">
                     {t('detail.download')}
@@ -1046,7 +1045,7 @@ export default function TemplateDetailContent({ template }) {
                 className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
               <p className="mt-2 text-xs leading-5 text-gray-500">
-                We use this information to understand where our templates are useful.
+                {trust[2]}
               </p>
               <button type="submit" className="mt-4 w-full rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3 text-center font-bold text-white shadow-sm transition hover:shadow-md">
                 {t('detail.downloadModalButton')}

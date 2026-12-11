@@ -6,6 +6,8 @@ import Footer from '../../components/Footer'
 import ProjectSupport from '../../components/ProjectSupport'
 import HeroWorkflow from '../../components/HeroWorkflow'
 import { customerProblemServices } from '../../data/customerProblemServices'
+import { EditorialText } from '../../components/EditorialLanguage'
+import DiscoveryLink from '../../components/DiscoveryLink'
 import { useI18n } from '../../components/I18nProvider'
 import { getServicesLocalization } from '../../lib/servicesLocalization'
 
@@ -259,19 +261,20 @@ export default function ServicesPage() {
 
         <ProjectSupport />
 
-        <section lang="en" dir="ltr" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="repair-guides-title">
-          <h2 id="repair-guides-title" className="text-3xl font-extrabold text-slate-900">Find help for a specific project problem</h2>
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="repair-guides-title">
+          <h2 id="repair-guides-title" className="text-3xl font-extrabold text-slate-900"><EditorialText label="repairTitle" /></h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {customerProblemServices.map((service) => (
               <Link key={service.slug} href={'/services/' + service.slug} className="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
-                <h3 className="text-lg font-bold text-slate-900">{service.title}</h3>
-                <p className="mt-2 leading-7 text-slate-600">{service.description}</p>
+                <h3 className="text-lg font-bold text-slate-900"><EditorialText service={service.slug}>{service.title}</EditorialText></h3>
+                <p className="mt-2 leading-7 text-slate-600"><EditorialText service={service.slug} summary>{service.description}</EditorialText></p>
               </Link>
             ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link href="/assessment" className="font-semibold text-blue-800 underline">Check launch readiness</Link>
-            <Link href="/blog" className="font-semibold text-blue-800 underline">Browse the Knowledge Hub</Link>
+            <Link href="/assessment" className="font-semibold text-blue-800 underline"><EditorialText label="assessment" /></Link>
+            <Link href="/blog" className="font-semibold text-blue-800 underline"><EditorialText label="hubTitle" /></Link>
+            <DiscoveryLink className="font-semibold text-blue-800 underline" />
           </div>
         </section>
 

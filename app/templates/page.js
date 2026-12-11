@@ -6,10 +6,11 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import { getTemplateCategories, templates } from '../../data/templates'
 import { useI18n } from '../../components/I18nProvider'
+import { trustCopy } from '../../lib/trustCopy'
 import { localizeTemplateCategory, localizeTemplateDescription } from '../../lib/templateLocalization'
 
 const sortOptions = {
-  popular: 'popular',
+  catalog: 'catalog',
   newest: 'newest',
   priceLow: 'priceLow',
   priceHigh: 'priceHigh',
@@ -19,7 +20,7 @@ export default function TemplatesPage(){
   const { language, t } = useI18n()
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [selectedSort, setSelectedSort] = useState(sortOptions.popular)
+  const [selectedSort, setSelectedSort] = useState(sortOptions.catalog)
   const categories = useMemo(() => getTemplateCategories(), [])
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export default function TemplatesPage(){
           return selectedSort === sortOptions.priceLow ? firstPrice - secondPrice : secondPrice - firstPrice
         }
 
-        return (second.rating * second.reviews) - (first.rating * first.reviews)
+        return 0
       })
   }, [searchTerm, selectedCategory, selectedSort])
 
@@ -86,7 +87,7 @@ export default function TemplatesPage(){
                 ))}
               </select>
               <select value={selectedSort} onChange={(event) => setSelectedSort(event.target.value)} className="min-h-11 rounded-lg border border-gray-200 bg-white px-4 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" aria-label={t('accessibility.sortSolutions')}>
-                <option value={sortOptions.popular}>{t('templatesPage.sortPopular')}</option>
+                <option value={sortOptions.catalog}>{(trustCopy[language] || trustCopy.en)[0]}</option>
                 <option value={sortOptions.newest}>{t('templatesPage.newest')}</option>
                 <option value={sortOptions.priceLow}>{t('templatesPage.priceLow')}</option>
                 <option value={sortOptions.priceHigh}>{t('templatesPage.priceHigh')}</option>

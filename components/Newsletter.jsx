@@ -2,10 +2,11 @@
 
 import { useState } from 'react'
 import { useI18n } from './I18nProvider'
-import { readJsonResponse } from '../lib/readJsonResponse'
+import { trustCopy } from '../lib/trustCopy'
 
 export default function Newsletter(){
-  const { t } = useI18n()
+  const { t, language } = useI18n()
+  const trust = trustCopy[language] || trustCopy.en
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
   const [message, setMessage] = useState('')
@@ -25,15 +26,13 @@ export default function Newsletter(){
         },
         body: JSON.stringify({ email }),
       })
-      const result = await readJsonResponse(response)
-
       if (!response.ok) {
         throw new Error(t('home.subscribeError'))
       }
 
       setEmail('')
       setStatus('success')
-      setMessage(t('home.subscribeSuccess'))
+      setMessage(trust[4])
     } catch (error) {
       setStatus('error')
       setMessage(error.message || t('home.subscribeError'))
@@ -79,7 +78,7 @@ export default function Newsletter(){
                     </button>
                   </div>
                   {message ? (
-                    <p className={`mt-4 px-1 text-sm font-semibold ${status === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>{message}</p>
+                    <p role={status === 'success' ? 'status' : 'alert'} className={`mt-4 px-1 text-sm font-semibold ${status === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>{message}</p>
                   ) : null}
                   <p className="mt-4 px-1 text-xs leading-5 text-gray-500">{t('home.noSpam')}</p>
                 </form>

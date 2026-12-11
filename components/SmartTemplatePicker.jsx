@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { getTemplateCategories, templates } from '../data/templates'
 import { useI18n } from './I18nProvider'
 import { localizeTemplateCategory, localizeTemplateDescription } from '../lib/templateLocalization'
+import { trustCopy } from '../lib/trustCopy'
 
 const popularKeywords = ['AI', 'booking', 'dashboard', 'e-commerce', 'clinic', 'school', 'real estate', 'agency']
 
@@ -38,7 +39,7 @@ function scoreTemplate(template, selectedCategory, query) {
   const searchText = createSearchText(template)
   const normalizedQuery = query.trim().toLowerCase()
   const queryTerms = normalizedQuery.split(/\s+/).filter(Boolean)
-  let score = template.rating * 8 + template.reviews / 30
+  let score = 0
 
   if (selectedCategory !== 'all' && template.category === selectedCategory) {
     score += 80
@@ -101,6 +102,7 @@ export default function SmartTemplatePicker() {
               <p className="mt-4 leading-7 text-gray-600">
                 {t('home.explorerIntro')}
               </p>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{(trustCopy[language] || trustCopy.en)[1]}</p>
               <div className="mt-4 rounded-xl border border-blue-100 bg-white p-4">
                 <p className="text-sm leading-6 text-gray-700">
                   {t('home.explorerDelivery')}
