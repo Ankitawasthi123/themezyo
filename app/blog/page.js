@@ -38,21 +38,21 @@ export default function BlogPage() {
             {blogPosts.map((post) => {
               const image = getPostImage(post)
               return (
-                <article key={post.slug} className="flex flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white">
-                  <div className="relative aspect-video bg-blue-50">
-                    <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" className={post.template ? 'object-cover object-top' : 'object-contain'} />
+                <article key={post.slug} className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transition-none">
+                  <div className="relative aspect-video overflow-hidden bg-blue-50">
+                    <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" className={post.template ? 'object-cover object-top' : post.cover ? 'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105' : 'object-contain'} />
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <p className="flex items-center gap-2 text-sm font-semibold text-blue-700">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-50">
-                        <Image src="/icons/blog.svg" alt="" width={18} height={18} />
-                      </span>
-                      <span lang="en" dir="ltr">{post.category}</span>
+                    <p className="text-sm font-semibold text-blue-800">
+                      <span lang="en" dir="ltr" className="inline-block rounded-full bg-blue-50 px-3 py-1">{post.category}</span>
                     </p>
                     <h3 className="mt-2 text-xl font-bold leading-snug text-slate-900">
-                      <Link href={blogUrl + '/' + post.slug} className="rounded-sm hover:text-blue-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"><EditorialText post={post.slug}>{post.title}</EditorialText></Link>
+                      <Link href={blogUrl + '/' + post.slug} className="after:absolute after:inset-0 group-hover:text-blue-800 group-hover:underline focus-visible:outline-none"><EditorialText post={post.slug}>{post.title}</EditorialText></Link>
                     </h3>
                     <p className="mt-3 leading-7 text-slate-600"><EditorialText post={post.slug} summary>{post.description}</EditorialText></p>
+                    <div className="mt-auto pt-5 text-sm font-semibold text-blue-800" aria-hidden="true">
+                      <EditorialText label="view">Read guide</EditorialText> <span className="ms-1">→</span>
+                    </div>
                   </div>
                 </article>
               )

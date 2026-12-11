@@ -1,4 +1,6 @@
-export const editorialLocales = ['en', 'fr', 'de', 'ar', 'es', 'pt', 'hi', 'ja']
+import { aiGuideTitles } from './aiGuideEditorial.js'
+
+export const editorialLocales = ['en', 'fr', 'de', 'ar', 'es', 'pt', 'hi', 'ja', 'ko']
 
 export const editorialLabels = {
   "home": ["Home", "Accueil", "Startseite", "الرئيسية", "Inicio", "Início", "होम", "ホーム"],
@@ -274,6 +276,17 @@ export const editorialLabels = {
   ]
 }
 
+const koreanEditorialLabels = {
+  home: '홈', blog: '블로그', hubTitle: '기술 가이드', hubIntro: 'AI 앱, 웹사이트 개선 및 제품 개발에 관한 실용적인 가이드입니다.',
+  allGuides: '모든 가이드', allServices: '모든 서비스', discuss: '프로젝트 상담', why: '필요한 이유', how: '진행 방식',
+  symptoms: '주요 증상', deliverables: '제공 항목', relatedServices: '관련 서비스', demo: '데모', assessment: '프로젝트 점검',
+  references: '참고 자료', inGuide: '이 가이드의 내용', question: '질문', relatedGuides: '관련 가이드', template: '템플릿',
+  by: '작성자', written: '작성', supportTitle: '프로젝트에 도움이 필요하신가요?', supportIntro: '현재 상황과 목표를 알려 주세요.',
+  view: '보기', repairTitle: 'AI로 만든 사이트 고치기', geoQuestion: '어떤 프로젝트를 지원하나요?',
+  geoAnswer: '사이트 개선, 미완성 앱 개발, 외부 연동 및 배포를 지원합니다.', englishNote: '일부 기술 콘텐츠는 영어로 제공됩니다.',
+}
+for (const [label, translation] of Object.entries(koreanEditorialLabels)) editorialLabels[label].push(translation)
+
 export const serviceTitles = {
   "ai-rescue": ["Remise en état de sites et d’applications IA","Rettung von KI-Websites und -Anwendungen","إنقاذ مواقع وتطبيقات الذكاء الاصطناعي","Rescate de sitios y aplicaciones de IA","Recuperação de sites e aplicativos de IA","एआई वेबसाइट और ऐप की मरम्मत","AIサイト・アプリの復旧"],
   "project-completion": ["Finalisation de projets inachevés","Unfertige Projekte abschließen","إكمال المشاريع غير المكتملة","Finalización de proyectos incompletos","Conclusão de projetos incompletos","अधूरी परियोजनाएँ पूरी करना","未完成プロジェクトの仕上げ"],
@@ -307,6 +320,7 @@ export const serviceTitles = {
 }
 
 export const blogTitles = {
+  ...aiGuideTitles,
   "why-nextjs-login-works-locally-but-fails-in-production": ["Pourquoi la connexion Next.js échoue-t-elle en production ?","Warum schlägt die Next.js-Anmeldung nur in Produktion fehl?","لماذا يعمل تسجيل الدخول في Next.js محلياً ويتعطل في الإنتاج؟","¿Por qué falla el inicio de sesión de Next.js en producción?","Por que o login do Next.js falha em produção?","Next.js लॉगिन लोकल पर चलता है लेकिन प्रोडक्शन में क्यों विफल होता है?","Next.jsのログインが本番環境でだけ失敗する理由"],
   "why-app-api-produces-502-or-504-after-deployment": ["Pourquoi mon API renvoie-t-elle une erreur 502 ou 504 après le déploiement ?","Warum gibt meine API nach dem Deployment 502 oder 504 zurück?","لماذا تُرجع واجهة API الخطأ 502 أو 504 بعد النشر؟","¿Por qué mi API devuelve 502 o 504 después del despliegue?","Por que minha API retorna 502 ou 504 após a implantação?","डिप्लॉयमेंट के बाद ऐप API में 502 या 504 क्यों आता है?","デプロイ後にアプリのAPIが502・504を返す理由"],
   "fix-lovable-production": ["Réparer un site Lovable qui échoue en production","Eine Lovable-Website mit Produktionsfehlern reparieren","إصلاح موقع Lovable يتعطل في الإنتاج","Cómo reparar un sitio Lovable que falla en producción","Como reparar um site Lovable que falha em produção","प्रोडक्शन में विफल Lovable वेबसाइट कैसे ठीक करें","本番で動かないLovableサイトの直し方"],

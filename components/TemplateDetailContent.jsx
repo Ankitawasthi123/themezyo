@@ -174,6 +174,7 @@ function getLocalizedSolutionCopy(template, language) {
     pt: { description: `${template.title} é uma solução de IA para ${category}, com jornadas, recursos possíveis e um protótipo que serve de base para um produto completo.`, layoutType: `Solução de IA para ${category}` },
     hi: { description: `${template.title}, ${category} के लिए एआई समाधान है, जिसमें उपयोगकर्ता यात्राएँ, संभावित सुविधाएँ और संपूर्ण उत्पाद के लिए प्रोटोटाइप है।`, layoutType: `${category} के लिए एआई समाधान` },
     ja: { description: `${template.title}は${category}向けのAIソリューションです。ユーザーフロー、実装可能な機能、本格開発の基礎となるプロトタイプを提供します。`, layoutType: `${category}向けAIソリューション` },
+    ko: { description: `${template.title}은(는) ${category} 분야의 AI 솔루션입니다. 사용자 흐름, 구현 가능한 기능과 개발에 활용할 프로토타입을 제공합니다.`, layoutType: `${category} 분야 AI 솔루션` },
   }
 
   return copy[language] || {
@@ -262,6 +263,7 @@ function createLocalizedDetailSections(template, language, options) {
     pt: [['Visão geral da solução',`${template.title} transforma uma necessidade de ${category} em uma experiência digital clara.`],['Experiência do usuário',`O protótipo mostra ${pageCount || 'várias'} telas, etapas e chamadas para ação adaptáveis.`],['Possibilidades de IA','Pode incluir assistentes, recomendações, busca inteligente, análise e automação.'],['Protótipo-fonte',`O download em ${options.format} é uma referência editável, não um sistema de produção completo.`],['Desenvolvimento completo','A Themezyo pode desenvolver estratégia, UX, frontend, backend, dados, IA, testes, implantação e suporte.']],
     hi: [['समाधान अवलोकन',`${template.title}, ${category} की आवश्यकता को स्पष्ट डिजिटल अनुभव में बदलता है।`],['उपयोगकर्ता अनुभव',`प्रोटोटाइप में ${pageCount || 'कई'} अनुकूलित की जा सकने वाली स्क्रीन, चरण और कॉल-टू-एक्शन हैं।`],['एआई संभावनाएँ','इसमें सहायक, सुझाव, स्मार्ट खोज, विश्लेषण और ऑटोमेशन शामिल हो सकते हैं।'],['स्रोत प्रोटोटाइप',`${options.format} डाउनलोड संपादन योग्य संदर्भ है, पूर्ण उत्पादन सिस्टम नहीं।`],['संपूर्ण विकास','Themezyo रणनीति, UX, फ्रंटएंड, बैकएंड, डेटा, एआई, परीक्षण, तैनाती और सहायता दे सकता है।']],
     ja: [['ソリューション概要',`${template.title}は${category}の課題を明確なデジタル体験へ変えます。`],['ユーザー体験',`プロトタイプには${pageCount || '複数'}の画面、主要ステップ、行動導線が含まれ、要件に合わせて調整できます。`],['AIの可能性','アシスタント、推薦、スマート検索、分析、自動化などを追加できます。'],['ソースプロトタイプ',`${options.format}のダウンロードは編集可能な参考資料であり、完成した本番システムではありません。`],['一貫した開発','Themezyoは戦略、UX、フロントエンド、バックエンド、データ、AI、テスト、導入、サポートを提供できます。']],
+    ko: [['솔루션 개요', `${template.title}은(는) ${category} 분야의 업무를 지원하는 디지털 제품의 예시입니다.`], ['사용자 경험', `프로토타입에는 ${pageCount ? pageCount + '개의' : '여러'} 화면과 주요 사용자 흐름이 포함됩니다. 요구 사항에 맞게 변경할 수 있습니다.`], ['AI 활용 기능', '어시스턴트, 추천, 검색, 분석 및 자동화를 추가할 수 있습니다.'], ['소스 프로토타입', `${options.format} 파일은 편집 가능한 참고 자료입니다. 실제 운영 전에는 별도의 개발과 검증이 필요합니다.`], ['기획부터 운영까지', 'Themezyo는 기획, UX, 프런트엔드, 백엔드, 데이터, AI, 테스트, 배포 및 운영을 지원합니다.']],
   }
 
   if (additionalCopy[language]) return additionalCopy[language].map(([heading, paragraph]) => ({ heading, paragraphs:[paragraph] }))
@@ -312,6 +314,7 @@ function getLocalizedDetailUi(language, template, format) {
     pt:['Melhorias disponíveis','Podemos oferecer estes recursos','Serviços opcionais conforme os requisitos do projeto.','Identidade personalizada disponível','Possível para este projeto','Desenvolvimento completo','Transformamos este conceito em um produto pronto para produção.','O escopo é confirmado após a revisão dos requisitos.','Falar sobre o projeto','Solução de IA'],
     hi:['उपलब्ध सुधार','हम ये सुविधाएँ दे सकते हैं','प्रोजेक्ट आवश्यकताओं के अनुसार वैकल्पिक सेवाएँ।','कस्टम ब्रांडिंग उपलब्ध','इस प्रोजेक्ट के लिए संभव','संपूर्ण विकास','हम इस अवधारणा को उत्पादन-तैयार उत्पाद में बदल सकते हैं।','आवश्यकताओं की समीक्षा के बाद दायरा तय होगा।','प्रोजेक्ट पर चर्चा करें','एआई समाधान'],
     ja:['追加可能な機能','これらの機能を提供できます','プロジェクト要件に応じたオプションサービスです。','カスタムブランド対応','このプロジェクトで実現可能','一貫した開発','この構想を本番対応の製品へ発展させられます。','要件確認後に最終範囲を確定します。','プロジェクトを相談','AIソリューション'],
+    ko:['추가 가능한 기능','구현할 수 있는 기능','프로젝트 요구 사항에 따라 선택할 수 있습니다.','맞춤 브랜드 적용','프로젝트에 적용 가능','기획부터 운영까지','이 아이디어를 운영 가능한 제품으로 개발할 수 있습니다.','요구 사항을 검토한 뒤 범위를 확정합니다.','프로젝트 상담','AI 솔루션'],
   }
   if (additional[language]) {
     const a = additional[language]
@@ -634,6 +637,7 @@ export default function TemplateDetailContent({ template }) {
     pt:['Área da solução','Recurso implementável','Componente-fonte incluído'],
     hi:['समाधान क्षेत्र','लागू की जा सकने वाली सुविधा','शामिल स्रोत घटक'],
     ja:['ソリューション領域','実装可能な機能','含まれるソース項目'],
+    ko:['솔루션 분야','구현 가능한 기능','포함된 소스 항목'],
   }[language]
   const displayedSections = genericLabels ? sections.map((_, index) => `${genericLabels[0]} ${index + 1}`) : sections
   const displayedFeatures = genericLabels ? template.features.map((_, index) => `${genericLabels[1]} ${index + 1}`) : template.features
@@ -644,6 +648,7 @@ export default function TemplateDetailContent({ template }) {
     pt:['UX/UI e desenvolvimento responsivo','Backend seguro, banco de dados e autenticação','Fluxos de IA e integrações','Implantação, monitoramento e suporte'],
     hi:['UX/UI और रेस्पॉन्सिव विकास','सुरक्षित बैकएंड, डेटाबेस और प्रमाणीकरण','एआई वर्कफ़्लो और इंटीग्रेशन','तैनाती, निगरानी और सहायता'],
     ja:['UX/UI・レスポンシブ実装','安全なバックエンド、DB、認証','AIフロー・外部連携','導入、監視、継続サポート'],
+    ko:['UX/UI 및 반응형 화면','안전한 백엔드, 데이터베이스 및 인증','AI 업무 흐름 및 외부 연동','배포, 모니터링 및 운영 지원'],
   }
   const displayedProjectDelivery = localizedDelivery[language] || projectDelivery
   const projectContactHref = `/contact?template=${encodeURIComponent(template.id)}&service=end-to-end-delivery`

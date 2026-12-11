@@ -1,7 +1,9 @@
 import { technicalKnowledgePosts } from './technicalKnowledgePosts'
+import { aiGuidePosts } from './aiGuidePosts'
 
 export const blogPosts = [
   ...technicalKnowledgePosts,
+  ...aiGuidePosts,
   {
     "slug": "fix-lovable-production",
     "title": "Fixing a Lovable website that breaks in production",

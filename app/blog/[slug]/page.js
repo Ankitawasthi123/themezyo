@@ -7,7 +7,7 @@ import { blogPosts } from '../../../data/blogPosts'
 import { blogImplementationSections } from '../../../data/blogImplementationSections'
 import { serviceDetails } from '../../../data/serviceDetails'
 import { templates } from '../../../data/templates'
-import { blogUrl, getPostImage, siteOrigin } from '../../../lib/blog'
+import { blogUrl, getPostImage, getPostQuestions, siteOrigin } from '../../../lib/blog'
 import { BlogText } from '../../../components/BlogLanguage'
 import { EditorialDate, EditorialMain, EditorialText } from '../../../components/EditorialLanguage'
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'article', locale: 'en_US', siteName: 'Themezyo', images: [src] },
+    openGraph: { title, description, url, type: 'article', locale: 'en_US', siteName: 'Themezyo', images: [src], section: post.category, publishedTime: post.publishedOn },
     twitter: { card: 'summary_large_image', title, description, images: [src] },
   }
 }
@@ -43,12 +43,14 @@ export default async function BlogArticle({ params }) {
   const post = await getPost(params)
   const implementation = blogImplementationSections[post.slug]
   const sections = implementation ? [...post.sections, implementation] : post.sections
+  const questions = getPostQuestions(post)
   const url = siteOrigin + blogUrl + '/' + post.slug
   const image = getPostImage(post)
   const service = serviceDetails.find(({ slug }) => slug === post.service)
   const template = templates.find(({ id }) => id === post.template)
+  const relevance = (item) => 2 * Number(item.category === post.category) + Number(item.service === post.service)
   const related = blogPosts.filter((item) => item.slug !== post.slug)
-    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+    .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 3)
 
   const schema = {
@@ -64,6 +66,7 @@ export default async function BlogArticle({ params }) {
         articleSection: post.category,
         inLanguage: 'en',
         ...(post.authoredOn ? { dateCreated: post.authoredOn } : {}),
+        ...(post.publishedOn ? { datePublished: post.publishedOn } : {}),
         image: siteOrigin + image.src,
         author: { '@id': siteOrigin + '/#organization' },
         publisher: { '@id': siteOrigin + '/#organization' },
@@ -96,20 +99,21 @@ export default async function BlogArticle({ params }) {
                 <p className="mt-5 text-sm font-semibold text-cyan-200"><BlogText>{post.category}</BlogText></p>
                 <h1 className="mt-3 text-balance text-4xl font-extrabold text-white sm:text-5xl"><EditorialText post={post.slug}>{post.title}</EditorialText></h1>
                 <p className="mt-5 text-lg leading-8 text-slate-200"><EditorialText post={post.slug} summary>{post.description}</EditorialText></p>
+                {post.questions && <p className="mt-3 text-sm text-slate-200"><BlogText>This guide is currently available in English.</BlogText></p>}
                 <p className="mt-5 text-sm text-slate-200">
                   <EditorialText label="by" />{post.authoredOn && <> · <EditorialText label="written" /> <EditorialDate date={post.authoredOn} /></>}
                 </p>
               </div>
               <figure className="overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-2">
                 <div className="relative aspect-video">
-                  <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className={template ? 'rounded-lg object-cover object-top' : 'object-contain'} />
+                  <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className={template ? 'rounded-lg object-cover object-top' : post.cover ? 'rounded-lg object-cover' : 'object-contain'} />
                 </div>
                 {template && <figcaption className="px-2 pb-1 pt-2 text-sm text-slate-200"><bdi>{template.title}</bdi> · <BlogText>Template preview</BlogText></figcaption>}
               </figure>
             </div>
           </section>
 
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:px-8">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:px-8" lang={post.questions ? 'en' : undefined} dir={post.questions ? 'ltr' : undefined}>
             <div className="rounded-2xl border border-blue-100 bg-white p-6 sm:p-9">
               {sections.map(([heading, paragraph], index) => (
                 <section key={heading} id={'part-' + (index + 1)} className="mb-8 scroll-mt-28">
@@ -117,10 +121,20 @@ export default async function BlogArticle({ params }) {
                   <p className="mt-3 leading-8 text-slate-700"><BlogText>{paragraph}</BlogText></p>
                 </section>
               ))}
-              <section id="common-question" className="scroll-mt-28 border-t border-blue-100 pt-7">
-                <h2 className="text-2xl font-extrabold leading-snug text-slate-900"><BlogText>{post.faq[0]}</BlogText></h2>
-                <p className="mt-3 leading-8 text-slate-700"><BlogText>{post.faq[1]}</BlogText></p>
-              </section>
+              {questions.length > 0 && (
+                <section id="common-question" className="scroll-mt-28 space-y-6 border-t border-blue-100 pt-7">
+                  {questions.length > 1 && <h2 className="text-2xl font-extrabold text-slate-900">Frequently asked questions</h2>}
+                  {questions.map(([question, answer]) => {
+                    const Heading = questions.length > 1 ? 'h3' : 'h2'
+                    return (
+                      <div key={question}>
+                        <Heading className="text-xl font-extrabold leading-snug text-slate-900"><BlogText>{question}</BlogText></Heading>
+                        <p className="mt-3 leading-8 text-slate-700"><BlogText>{answer}</BlogText></p>
+                      </div>
+                    )
+                  })}
+                </section>
+              )}
               {post.sources && (
                 <section className="mt-8 border-t border-blue-100 pt-7">
                   <h2 className="text-lg font-bold text-slate-900"><EditorialText label="references" /></h2>
@@ -138,7 +152,7 @@ export default async function BlogArticle({ params }) {
                   {sections.map(([heading], index) => (
                     <li key={heading}><a href={'#part-' + (index + 1)} className="text-blue-800 underline"><BlogText>{heading}</BlogText></a></li>
                   ))}
-                  <li><a href="#common-question" className="text-blue-800 underline"><EditorialText label="question" /></a></li>
+                  {questions.length > 0 && <li><a href="#common-question" className="text-blue-800 underline">{questions.length > 1 ? 'Frequently asked questions' : <EditorialText label="question" />}</a></li>}
                 </ul>
               </nav>
               <div className="mt-6 space-y-3 border-t border-blue-100 pt-5">

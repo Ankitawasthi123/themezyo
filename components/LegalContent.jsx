@@ -3,6 +3,7 @@
 import Header from './Header'
 import Footer from './Footer'
 import { trustCopy } from '../lib/trustCopy'
+import { eastAsianPolicies } from '../lib/eastAsianPolicies'
 import { useI18n } from './I18nProvider'
 
 const content = {
@@ -37,7 +38,8 @@ const content = {
 
 export default function LegalContent({ type }) {
   const { language, t } = useI18n()
-  const selected = content[language]?.[type] || content.en[type]
-  const bodyLanguage = content[language]?.[type] ? language : 'en'
+  const localized = eastAsianPolicies[language]?.[type] || content[language]?.[type]
+  const selected = localized || content.en[type]
+  const bodyLanguage = localized ? language : 'en'
   return <div className="min-h-screen bg-gray-50"><Header /><main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8"><article lang={bodyLanguage} dir={bodyLanguage === 'ar' ? 'rtl' : 'ltr'} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"><h1 className="text-3xl font-extrabold text-slate-800 sm:text-4xl">{selected[0]}</h1><p className="mt-3 text-sm text-gray-500">{selected[1]}</p><div className="mt-8 space-y-7 text-gray-700">{selected[2].map(([title,text])=><section key={title}><h2 className="text-xl font-bold text-slate-800">{title}</h2><p className="mt-2 leading-7">{text}</p></section>)}{type === 'privacy' && <section><h2 className="text-xl font-bold text-slate-800">{t('detail.download')}</h2><p className="mt-2 leading-7">{(trustCopy[bodyLanguage] || trustCopy.en)[2]}</p></section>}</div></article></main><Footer /></div>
 }

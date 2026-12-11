@@ -16,6 +16,7 @@ export function GET() {
       `      <guid>${url}</guid>`,
       `      <description>${escapeXml(post.description)}</description>`,
       `      <category>${escapeXml(post.category)}</category>`,
+      ...(post.publishedOn ? [`      <pubDate>${new Date(post.publishedOn).toUTCString()}</pubDate>`] : []),
       '    </item>',
     ].join('\n')
   })

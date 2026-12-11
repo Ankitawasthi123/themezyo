@@ -1,7 +1,7 @@
 import { blogPosts } from '../../data/blogPosts'
 import { serviceDetails } from '../../data/serviceDetails'
 import { templates } from '../../data/templates'
-import { blogUrl } from '../../lib/blog'
+import { blogUrl, getPostQuestions } from '../../lib/blog'
 import { discoveryLocales, getDiscoveryPath, nativeLanguageNames } from '../../lib/discoveryLocales'
 import { siteDescription, siteName, siteOrigin } from '../../lib/siteIdentity'
 
@@ -27,7 +27,7 @@ export function GET() {
       heading(post.title, blogUrl + '/' + post.slug),
       post.description,
       ...post.sections.map(([title, body]) => '#### ' + title + '\n\n' + body),
-      ...(post.faq ? ['#### ' + post.faq[0] + '\n\n' + post.faq[1]] : []),
+      ...getPostQuestions(post).map(([question, answer]) => '#### ' + question + '\n\n' + answer),
     ].join('\n\n')),
     '## Solution templates',
     'Templates illustrate implementation possibilities. Production scope is confirmed separately.',

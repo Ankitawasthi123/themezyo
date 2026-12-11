@@ -25,7 +25,8 @@ export function I18nProvider({ children }) {
   const pathname = usePathname()
   const router = useRouter()
   const [preferredLanguage, setPreferredLanguage] = useState(defaultLanguage)
-  const candidate = pathname?.match(/^\/discover\/(en|fr|de|ar|es|pt|hi|ja)\/?$/)?.[1]
+  const routeLocale = pathname?.match(/^\/discover\/([a-z]{2})\/?$/)?.[1]
+  const candidate = languages.some(({ code }) => code === routeLocale) ? routeLocale : null
   const language = candidate || preferredLanguage
 
   useEffect(() => {

@@ -38,6 +38,7 @@ export default function CategoriesPage(){
     if (language === 'pt') return `Explore conceitos de soluções de IA, jornadas do usuário e opções de desenvolvimento para projetos de ${categoryName}.`
     if (language === 'hi') return `${categoryName} प्रोजेक्ट के लिए एआई समाधान अवधारणाएँ, उपयोगकर्ता यात्राएँ और विकास विकल्प देखें।`
     if (language === 'ja') return `${categoryName}プロジェクト向けのAIソリューション構想、ユーザーフロー、開発オプションをご覧ください。`
+    if (language === 'ko') return `${categoryName} 프로젝트에 적용할 AI 솔루션 아이디어, 사용자 흐름 및 개발 옵션을 살펴보세요.`
     return categoryMeta[category.title]?.desc || `AI-based solution concepts for ${category.title} projects.`
   }
   const categories = getTemplateCategories().map((category) => ({

@@ -1,5 +1,5 @@
 import { blogPosts } from '../../data/blogPosts'
-import { blogDescription, blogTitle, blogUrl, getPostImage, siteOrigin } from '../../lib/blog'
+import { blogDescription, blogTitle, blogUrl, getPostImage, getPostQuestions, siteOrigin } from '../../lib/blog'
 
 export const dynamic = 'force-static'
 
@@ -22,10 +22,11 @@ export function GET() {
         content_text: [
           post.description,
           ...post.sections.map(([heading, body]) => heading + '\n' + body),
-          ...(post.faq ? [post.faq.join('\n')] : []),
+          ...getPostQuestions(post).map(([question, answer]) => question + '\n' + answer),
         ].join('\n\n'),
         image: absolute(getPostImage(post).src),
         tags: [post.category],
+        ...(post.publishedOn ? { date_published: new Date(post.publishedOn).toISOString() } : {}),
       }
     }),
   }

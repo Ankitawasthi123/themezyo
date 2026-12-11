@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import { createIndexNowPayload } from '../lib/indexNow.mjs'
 import { classifyAiReferral } from '../lib/siteAnalytics.js'
+import { aiGuidePosts } from '../data/aiGuidePosts.js'
+import { aiGuideTitles } from '../data/aiGuideEditorial.js'
 
 function htmlDecode(value) {
   return value.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
@@ -70,6 +72,16 @@ try {
     }))
   }
 
+  const manifest = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'))
+  const indexedPaths = new Set(urls.map(({ pathname }) => pathname))
+  const otherPaths = Object.keys(manifest.routes).filter((path) => !path.startsWith('/_') && !indexedPaths.has(path))
+  for (const path of otherPaths) {
+    const response = await request(path)
+    assert.equal(response.status, 200, path)
+    await response.body?.cancel()
+  }
+  console.log('Verified ' + otherPaths.length + ' additional prerendered routes outside the sitemap.')
+
   const guide = await request('/llms.txt').then((response) => response.text())
   const rssResponse = await request('/rss.xml')
   assert.equal(rssResponse.status, 200)
@@ -99,6 +111,30 @@ try {
     assert(fullGuide.includes(href), pathname + ' missing from extended guide')
   }
   assert(guide.includes('/llms-full.txt'))
+  assert.equal(new Set(aiGuidePosts.map(({ category }) => category)).size, 15)
+  for (const src of new Set(aiGuidePosts.map(({ cover }) => cover.src))) {
+    const response = await request(src)
+    assert.equal(response.status, 200, src)
+    assert.match(response.headers.get('content-type'), /^image\/webp\b/)
+    await response.body.cancel()
+  }
+  for (const post of aiGuidePosts) {
+    const path = '/blog/' + post.slug
+    assert.equal(aiGuideTitles[post.slug]?.filter(Boolean).length, 8, path + ' missing a localized title')
+    assert(blogHtml.includes('href="' + path + '"'), path + ' missing from the blog index')
+    assert(guide.includes(path), path + ' missing from the discovery guide')
+    const item = jsonFeed.items.find(({ url }) => new URL(url).pathname === path)
+    assert(item?.date_published, path + ' missing its dated feed entry')
+    const html = await request(path).then((response) => response.text())
+    assert(html.includes('id="part-4"'), path + ' missing the practical exercise')
+    assert(html.includes(post.cover.src) && html.includes(post.cover.alt), path + ' missing its editorial cover')
+    assert(html.includes('id="common-question"'), path + ' missing the visible questions section')
+    for (const [question, answer] of post.questions) {
+      assert(htmlDecode(html).includes(question), path + ' missing question: ' + question)
+      assert(item.content_text.includes(question + '\n' + answer), path + ' missing a feed answer')
+      assert(fullGuide.includes(question + '\n\n' + answer), path + ' missing a discovery answer')
+    }
+  }
   const manifestResponse = await request('/manifest.webmanifest')
   assert.equal(manifestResponse.status, 200)
   assert.equal((await manifestResponse.json()).name, 'Themezyo')
@@ -122,7 +158,7 @@ try {
   assert(guide.includes('/assessment'))
   assert(guide.includes('/blog/why-nextjs-login-works-locally-but-fails-in-production'))
 
-  const locales = ['en', 'fr', 'de', 'ar', 'es', 'pt', 'hi', 'ja']
+  const locales = ['en', 'fr', 'de', 'ar', 'es', 'pt', 'hi', 'ja', 'ko']
   const titleSet = new Set()
   const homeHtml = await request('/').then((response) => response.text())
   for (const locale of locales) {

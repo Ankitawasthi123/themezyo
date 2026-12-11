@@ -37,6 +37,7 @@ export default function Categories(){
     pt: (name) => `Conceitos, telas e jornadas de aplicações de IA para o setor ${name}.`,
     hi: (name) => `${name} क्षेत्र के लिए एआई एप्लिकेशन अवधारणाएँ, स्क्रीन और वर्कफ़्लो।`,
     ja: (name) => `${name}分野向けのAIアプリ構想、画面、ユーザーフロー。`,
+    ko: (name) => `${name} 분야의 AI 앱 아이디어, 화면 및 사용자 흐름입니다.`,
   }
   const items = getTemplateCategories().map((category) => ({
     ...category,

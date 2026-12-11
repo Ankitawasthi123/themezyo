@@ -88,7 +88,7 @@ export default function RootLayout({ children }) {
         url: siteUrl,
         name: 'Themezyo',
         description: siteDescription,
-        inLanguage: ['en', 'fr', 'ar', 'de', 'es', 'pt', 'hi', 'ja'],
+        inLanguage: ['en', 'fr', 'ar', 'de', 'es', 'pt', 'hi', 'ja', 'ko'],
         publisher: {
           '@id': `${siteUrl}/#organization`,
         },
